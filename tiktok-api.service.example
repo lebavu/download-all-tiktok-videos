@@ -1,0 +1,21 @@
+[Unit]
+Description=TikTok Downloader API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/tiktok-downloader
+Environment="PATH=/opt/tiktok-downloader/venv/bin"
+ExecStart=/opt/tiktok-downloader/venv/bin/uvicorn api:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tiktok-api
+
+[Install]
+WantedBy=multi-user.target
+
